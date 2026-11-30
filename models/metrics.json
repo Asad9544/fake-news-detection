@@ -1,0 +1,135 @@
+{
+  "dataset": {
+    "total_articles": 130,
+    "train_articles": 98,
+    "test_articles": 32,
+    "real_count": 65,
+    "fake_count": 65,
+    "vocab_size": 638
+  },
+  "logistic_regression": {
+    "accuracy": 96.88,
+    "precision": 100.0,
+    "recall": 93.75,
+    "f1_score": 96.77,
+    "confusion_matrix": [
+      [
+        16,
+        0
+      ],
+      [
+        1,
+        15
+      ]
+    ],
+    "support": {
+      "real": 16,
+      "fake": 16
+    },
+    "cv_5fold_accuracy": 96.92
+  },
+  "multinomial_nb": {
+    "accuracy": 96.88,
+    "precision": 100.0,
+    "recall": 93.75,
+    "f1_score": 96.77,
+    "confusion_matrix": [
+      [
+        16,
+        0
+      ],
+      [
+        1,
+        15
+      ]
+    ],
+    "support": {
+      "real": 16,
+      "fake": 16
+    }
+  },
+  "top_fake_terms": [
+    {
+      "term": "claim",
+      "weight": 3.505
+    },
+    {
+      "term": "viral",
+      "weight": 2.788
+    },
+    {
+      "term": "secret",
+      "weight": 2.283
+    },
+    {
+      "term": "hoax",
+      "weight": 1.776
+    },
+    {
+      "term": "every",
+      "weight": 1.759
+    },
+    {
+      "term": "shocking",
+      "weight": 1.586
+    },
+    {
+      "term": "hidden",
+      "weight": 1.532
+    },
+    {
+      "term": "secretly",
+      "weight": 1.448
+    },
+    {
+      "term": "post",
+      "weight": 1.385
+    },
+    {
+      "term": "expose",
+      "weight": 1.368
+    }
+  ],
+  "top_real_terms": [
+    {
+      "term": "percent",
+      "weight": -2.066
+    },
+    {
+      "term": "year",
+      "weight": -1.408
+    },
+    {
+      "term": "engineer",
+      "weight": -1.354
+    },
+    {
+      "term": "team",
+      "weight": -1.3
+    },
+    {
+      "term": "open",
+      "weight": -1.201
+    },
+    {
+      "term": "follow",
+      "weight": -1.181
+    },
+    {
+      "term": "along",
+      "weight": -1.145
+    },
+    {
+      "term": "report",
+      "weight": -1.091
+    },
+    {
+      "term": "trial",
+      "weight": -1.071
+    },
+    {
+      "term": "survey",
+      "weight": -1.053
+    }
+  ]
+}

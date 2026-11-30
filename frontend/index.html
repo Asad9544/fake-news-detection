@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake News Detection — NLP &amp; ML Classifier Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">FN</div>
+      <div>
+        <h1>Fake News Detection</h1>
+        <p class="subtitle">Separating Fact from Fiction • Team: Asad-2082408031 &bull; Charan-2082408014 &bull; Likith-2082408027</p>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Views">
+      <button class="tab-btn active" data-tab="detector">Live Classifier</button>
+      <button class="tab-btn" data-tab="metrics">Model Evaluation &amp; Charts</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <a class="dl-btn ppt" href="/downloads/Fake_News_Detection.pptx" download="Fake_News_Detection.pptx">Download PPT (.pptx)</a>
+      <a class="dl-btn pdf" href="/downloads/Fake_News_Detection_Project_Report.pdf" download="Fake_News_Detection_Project_Report.pdf">Download Report (.pdf)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LIVE CLASSIFIER -->
+    <section id="tab-detector" class="tab-panel active">
+      <div class="grid-main">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>1. Article Input &amp; NLP Pipeline</h2>
+            <select id="modelSelect" aria-label="Classifier Model">
+              <option value="logistic_regression">TF-IDF + Logistic Regression (Baseline)</option>
+              <option value="multinomial_nb">TF-IDF + Multinomial Naive Bayes</option>
+            </select>
+          </div>
+
+          <div class="sample-bar" id="sampleBar">
+            <span class="muted-label">Try sample:</span>
+          </div>
+
+          <label class="field">
+            <span>Article Headline</span>
+            <input type="text" id="articleTitle" placeholder="Enter news headline..." />
+          </label>
+
+          <label class="field">
+            <span>Article Body</span>
+            <textarea id="articleText" rows="7" placeholder="Paste full news article text to classify..."></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="button" id="predictBtn" class="btn btn-primary">Classify Article</button>
+            <button type="button" id="clearBtn" class="btn btn-secondary">Clear</button>
+          </div>
+          <p class="error-msg" id="errorMsg"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>2. Classification Verdict &amp; Explainability</h2>
+            <span class="pill" id="modelBadge">Ready</span>
+          </div>
+
+          <div class="verdict-card" id="verdictCard">
+            <div class="verdict-top">
+              <div>
+                <span class="verdict-kicker">PREDICTED CLASS</span>
+                <div class="verdict-label" id="verdictLabel">—</div>
+              </div>
+              <div class="verdict-conf">
+                <span class="verdict-kicker">CONFIDENCE</span>
+                <div class="verdict-score" id="verdictConf">—</div>
+              </div>
+            </div>
+
+            <div class="prob-bar-wrap">
+              <div class="prob-labels">
+                <span id="realProbText">Real: —%</span>
+                <span id="fakeProbText">Fake: —%</span>
+              </div>
+              <div class="prob-track">
+                <div class="prob-real" id="realBar" style="width:50%"></div>
+                <div class="prob-fake" id="fakeBar" style="width:50%"></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="subhead">Top Contributing TF-IDF Terms</h3>
+          <div id="signalsList" class="signals-list"></div>
+
+          <h3 class="subhead">Preprocessed Tokens (<span id="tokenCount">0</span> lemmatized)</h3>
+          <div id="tokensBox" class="tokens-box"></div>
+        </section>
+      </div>
+
+      <section class="panel history-panel">
+        <div class="panel-head">
+          <h2>3. Recent Classification History</h2>
+          <button type="button" id="clearHistoryBtn" class="btn btn-secondary">Clear History</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </section>
+
+    <!-- TAB 2: EVALUATION & CHARTS -->
+    <section id="tab-metrics" class="tab-panel">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span>Held-Out Accuracy (LR)</span>
+          <strong id="kAcc">—</strong>
+          <small id="kCv">5-Fold CV: —</small>
+        </article>
+        <article class="kpi-card">
+          <span>Precision (Fake Class)</span>
+          <strong id="kPrec">—</strong>
+          <small>False-alarm control</small>
+        </article>
+        <article class="kpi-card">
+          <span>Recall (Fake Class)</span>
+          <strong id="kRec">—</strong>
+          <small>Misinformation capture rate</small>
+        </article>
+        <article class="kpi-card">
+          <span>F1-Score &amp; Vocab</span>
+          <strong id="kF1">—</strong>
+          <small id="kVocab">TF-IDF features: —</small>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <section class="panel">
+          <h2>Confusion Matrix</h2>
+          <img class="chart-img" src="/assets/charts/confusion_matrix.png" alt="Confusion Matrix" />
+        </section>
+        <section class="panel">
+          <h2>Model Comparison (LR vs. Naive Bayes)</h2>
+          <img class="chart-img" src="/assets/charts/model_comparison.png" alt="Model Comparison" />
+        </section>
+      </div>
+
+      <section class="panel" style="margin-top:18px;">
+        <h2>Top Influential TF-IDF Features</h2>
+        <img class="chart-img" style="max-height:420px;object-fit:contain;" src="/assets/charts/top_tfidf_terms.png" alt="Top TF-IDF Terms" />
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "fnd-106d0dbd",
+    "timestamp": "2026-11-30T16:36:53Z",
+    "title": "Central Bank Holds Benchmark Policy Rate Steady at 5.25 Percent",
+    "text_preview": "The Reserve Monetary Committee voted 7 to 2 on Wednesday to maintain its benchmark policy rate at 5.25 percent, citing moderating core inflation and steady labo",
+    "label": "Real",
+    "confidence": 91.02,
+    "model_used": "TF-IDF + Logistic Regression"
+  },
+  {
+    "id": "fnd-c29f195f",
+    "timestamp": "2026-11-30T16:43:18Z",
+    "title": "Central Bank Holds Benchmark Policy Rate Steady at 5.25 Percent",
+    "text_preview": "The Reserve Monetary Committee voted 7 to 2 on Wednesday to maintain its benchmark policy rate at 5.25 percent, citing moderating core inflation and steady labo",
+    "label": "Real",
+    "confidence": 91.02,
+    "model_used": "TF-IDF + Logistic Regression"
+  }
+]
